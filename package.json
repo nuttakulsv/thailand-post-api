@@ -1,0 +1,26 @@
+{
+  "name": "thailand-post-api",
+  "version": "1.0.0",
+  "description": "Thailand Post tracking API client for TypeScript, JavaScript, Go and Java, with webhooks and a mock server.",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "bin": { "thailand-post-mock": "dist/mock.js" },
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+    "./mock": { "types": "./dist/mock.d.ts", "default": "./dist/mock.js" }
+  },
+  "files": ["dist"],
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "tsc",
+    "prepare": "tsc",
+    "check": "tsc -p tsconfig.check.json",
+    "test": "node --test test/*.test.ts",
+    "live": "node test/live.ts",
+    "mock": "node dist/mock.js"
+  },
+  "repository": "github:nuttakulsv/thailand-post-api",
+  "license": "MIT",
+  "devDependencies": { "@types/node": "^24.0.0", "typescript": "^5.9.0" }
+}
