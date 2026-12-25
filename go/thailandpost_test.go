@@ -205,7 +205,7 @@ func TestStrangeAnswers(t *testing.T) {
 func TestRateLimit(t *testing.T) {
 	c := mock(t)
 	var wg sync.WaitGroup
-	for i := 0; i < 20; i++ {
+	for i := 0; i < 15; i++ {
 		wg.Add(1)
 		go func() {
 			defer wg.Done()

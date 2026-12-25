@@ -53,8 +53,9 @@ export class ThailandPostError extends Error {
 
 const MAX_BARCODES = 1000;
 const MAX_RECEIPTS = 10;
-// Thailand Post blocks a caller for 30 seconds after 15 calls in 3 seconds. Stay a little below.
-const CALLS = 12;
+// Thailand Post blocks a caller for 30 seconds after 15 calls in 3 seconds. Less than half of that,
+// because a delayed batch can arrive together with the next one.
+const CALLS = 7;
 const WINDOW_MS = 3000;
 
 /** Checks the format and the check digit of a barcode such as RC338848854TH. Good for catching typos in a form. */

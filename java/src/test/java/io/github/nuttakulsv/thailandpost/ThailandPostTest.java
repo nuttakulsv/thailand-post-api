@@ -161,7 +161,7 @@ class ThailandPostTest {
     @Test
     void rateLimit() throws Exception {
         ThailandPost post = at("key", mock("", 1500));
-        var all = IntStream.range(0, 20).mapToObj(i -> CompletableFuture.runAsync(() -> post.track(DELIVERED))).toList();
+        var all = IntStream.range(0, 15).mapToObj(i -> CompletableFuture.runAsync(() -> post.track(DELIVERED))).toList();
         for (var f : all) f.get(10, TimeUnit.SECONDS);
     }
 

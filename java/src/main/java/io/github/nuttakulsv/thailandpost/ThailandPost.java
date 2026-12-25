@@ -72,8 +72,9 @@ public final class ThailandPost {
     private static final Pattern LOOSE = Pattern.compile("[A-Z0-9]{8,35}");
     private static final Pattern DATE = Pattern.compile("(\\d{1,2})/(\\d{1,2})/(\\d{4}) (\\d{2}):(\\d{2})(?::(\\d{2}))?([+-]\\d{2}:\\d{2})?");
     private static final int[] WEIGHTS = {8, 6, 4, 2, 3, 5, 9, 7};
-    // Thailand Post blocks a caller for 30 seconds after 15 calls in 3 seconds. Stay a little below.
-    private static final int CALLS = 12;
+    // Thailand Post blocks a caller for 30 seconds after 15 calls in 3 seconds. Less than half of that,
+    // because a delayed batch can arrive together with the next one.
+    private static final int CALLS = 7;
     private static final long WINDOW_NANOS = 3_000_000_000L;
 
     private final String key;

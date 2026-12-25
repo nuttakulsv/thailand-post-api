@@ -393,9 +393,10 @@ func (c *Client) post(ctx context.Context, url, token string, body []byte, out a
 	return nil
 }
 
-// Thailand Post blocks a caller for 30 seconds after 15 calls in 3 seconds. Stay a little below.
+// Thailand Post blocks a caller for 30 seconds after 15 calls in 3 seconds. Less than half of that,
+// because a delayed batch can arrive together with the next one.
 func (c *Client) pace(ctx context.Context) error {
-	const calls, window = 12, 3 * time.Second
+	const calls, window = 7, 3 * time.Second
 	for {
 		c.mu.Lock()
 		now := time.Now()

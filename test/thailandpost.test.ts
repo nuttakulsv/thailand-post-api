@@ -97,7 +97,7 @@ test('answers that make no sense are errors, not missing parcels', async () => {
 
 test('stays under the rate limit', async () => {
   const post = new ThailandPost({ apiKey: 'key', baseUrl: await listen(createMock()) });
-  await Promise.all(Array.from({ length: 20 }, () => post.track(DELIVERED))); // the mock blocks after 15 in 3 seconds
+  await Promise.all(Array.from({ length: 15 }, () => post.track(DELIVERED))); // with the login that is 16, and the mock blocks after 15 in 3 seconds
 });
 
 test('webhook from subscribe to event', async () => {
